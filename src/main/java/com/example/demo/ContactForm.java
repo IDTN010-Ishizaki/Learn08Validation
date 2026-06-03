@@ -16,5 +16,5 @@ public class ContactForm {
 
     @NotBlank
     @Size(min = 10, max = 30, message = "お問い合わせ内容は10文字以上30文字以下にしてください")
-    private String content;
+    private String details;
 }
