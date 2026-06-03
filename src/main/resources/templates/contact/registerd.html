@@ -9,16 +9,15 @@
 
 <body>
     <h1>お問い合わせ</h1>
-    <p>お問い合わせありがとうございます。</p>
     <div>
-        <p>名前<span th:text=""></span></p>
+        <p>お問い合わせありがとうございます。</p>
     </div>
-    <div>
-        <p><span></span></p>
+    <div th:object="${contactForm}">
+        <p>名前: <span th:text="*{name}"></span></p>
+        <p>メールアドレス: <span th:text="*{email}"></span></p>
+        <p>お問い合わせ内容: <span th:text="*{details}"></span></p>
     </div>
-    <div>
-        <p><span></span></p>
-    </div>
+
 </body>
 
 </html>
