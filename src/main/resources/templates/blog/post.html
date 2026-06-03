@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ブログ投稿</title>
+    <style>
+        .err {
+            background-color: pink;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>新規ブログ投稿</h1>
+    <p th:if="${success}" th:text="投稿が完了しました。"></p>
+    <div th:object="${blogForm}">
+        <ul th:if="${#fields.hasErrors('*')}">
+            <li th:each="errMsg : ${#fields.errors('*')}" th:text="${errMsg}"></li>
+        </ul>
+    </div>
+
+    <form th:action="@{/blog/post}" th:object="${blogForm}" method="post">
+        <div th:class="${#fields.hasErrors('title') ? 'err' : ''}">
+            <label for="title">タイトル</label>
+            <input type="text" th:field="*{title}">
+        </div>
+
+        <div th:class="${#fields.hasErrors('body') ? 'err' : ''}">
+            <label for="body">本文</label>
+            <textarea type="text" th:field="*{body}"></textarea>
+        </div>
+        <button type="submit">投稿</button>
+    </form>
+</body>
+
+</html>

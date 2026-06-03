@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>お問い合わせ</h1>
+
+    <form action="/contact/sendContact" th:object="{}" method="post">
+        <div>
+            <label for="">名前:</label>
+            <input type="text" th:field="*{name}">
+        </div>
+        <div>
+            <label for=""></label>
+            <input type="text">
+        </div>
+        <div>
+            <label for="">お問い合わせ内容:</label>
+        </div>
+        <div>
+            <label for=""></label>
+            <input type="submit" value="送信">
+        </div>
+    </form>
+</body>
+</html>
