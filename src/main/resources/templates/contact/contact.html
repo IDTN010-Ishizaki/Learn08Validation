@@ -1,29 +1,40 @@
 <!DOCTYPE html>
 <html xmlns:th="www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <style>
+        .err {
+            color: tomato;
+        }
+    </style>
 </head>
+
 <body>
     <h1>お問い合わせ</h1>
 
-    <form action="/contact/sendContact" th:object="{}" method="post">
+    <form th:action="@{/contact/register}" th:object="${contactForm}" method="post">
         <div>
-            <label for="">名前:</label>
+            <p th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="err"></p>
+            <label for="name">名前: </label>
             <input type="text" th:field="*{name}">
         </div>
         <div>
-            <label for=""></label>
-            <input type="text">
+            <p th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="err"></p>
+            <label for="email">メールアドレス: </label>
+            <input type="email" th:field="*{email}">
         </div>
         <div>
-            <label for="">お問い合わせ内容:</label>
+            <p th:if="${#fields.hasErrors('details')}" th:errors="*{details}" class="err"></p>
+            <label for="details">お問い合わせ内容: </label>
+            <textarea th:field="*{details}"></textarea>
         </div>
         <div>
-            <label for=""></label>
             <input type="submit" value="送信">
         </div>
     </form>
 </body>
+
 </html>
